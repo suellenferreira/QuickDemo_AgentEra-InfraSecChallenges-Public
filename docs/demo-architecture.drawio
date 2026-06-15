@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" agent="GitHub Copilot">
+  <diagram id="demo-architecture" name="Demo Architecture">
+    <mxGraphModel dx="1688" dy="903" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" value="Azure AI Infra/Sec Demo - Current Macro Architecture" vertex="1">
+          <mxGeometry height="30" width="700" x="450" y="37" as="geometry" />
+        </mxCell>
+        <mxCell id="shared-header" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;" value="Shared Azure Resources" vertex="1">
+          <mxGeometry height="40" width="740" x="430" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="&lt;b&gt;App Service Plan&lt;br&gt;&lt;/b&gt;shared-app-plan-demo02&lt;br&gt;(active plan)" vertex="1">
+          <mxGeometry height="80" width="180" x="460" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="openai" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;Azure OpenAI&lt;/b&gt;&lt;br&gt;your-openai-resource&lt;br&gt;deployment: gpt-5.4" vertex="1">
+          <mxGeometry height="100" width="210" x="710" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="kv" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="&lt;b&gt;Key Vault&lt;/b&gt;&lt;br&gt;agentsec-kv-demo02&lt;br&gt;RBAC enabled&lt;br&gt;Current drift: public network access disabled" vertex="1">
+          <mxGeometry height="100" width="150" x="990" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="insecure-lane" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;horizontal=0;startSize=32;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=16;" value="Insecure Path" vertex="1">
+          <mxGeometry height="404" width="520" x="70" y="280" as="geometry">
+            <mxRectangle height="128" width="37" x="70" y="280" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="insecure-rbac" parent="insecure-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" value="&lt;b&gt;Managed Identity&lt;/b&gt; enabled&lt;br&gt;No standing Azure OpenAI role in baseline demo" vertex="1">
+          <mxGeometry height="70" width="200" x="260" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="secure-lane" parent="1" style="swimlane;html=1;whiteSpace=wrap;rounded=1;horizontal=0;startSize=32;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=16;" value="Secure Path" vertex="1">
+          <mxGeometry height="405" width="520" x="670" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="secure-rbac" parent="secure-lane" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="&lt;b&gt;Managed Identity&lt;/b&gt; enabled&lt;br&gt;OpenAI role: Cognitive Services OpenAI User&lt;br&gt;Secret scope: AppConfigMessage only" vertex="1">
+          <mxGeometry height="85" width="250" x="210" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="user1" parent="1" style="shape=mxgraph.basic.actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;" value="User / Browser" vertex="1">
+          <mxGeometry height="110" width="70" x="110" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="user2" parent="1" style="shape=mxgraph.basic.actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;" value="User / Browser" vertex="1">
+          <mxGeometry height="110" width="70" x="710" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="insecure-app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;align=left;spacingLeft=8;" value="&lt;b&gt;Azure App Service&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;u&gt;insecure&lt;/u&gt;&lt;/font&gt;&lt;/b&gt;-app-demo02&lt;br&gt;&lt;br&gt;Current traits:&lt;br&gt;- API key stored in app settings&lt;br&gt;- /debug/openai-key exposes key&lt;br&gt;- /debug/other-secret tries to read OtherSecret&lt;br&gt;- /chat currently depends on Azure OpenAI access" vertex="1">
+          <mxGeometry height="180" width="310" x="220" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="insecure-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;align=left;spacingLeft=8;" value="Expected demo story&#xa;- API key exposure is visible&#xa;- Excessive secret access should be demonstrable&#xa;- Temporary Azure OpenAI RBAC grant can make /chat work live" vertex="1">
+          <mxGeometry height="110" width="310" x="70" y="702" as="geometry" />
+        </mxCell>
+        <mxCell id="secure-app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5e1;strokeColor=#82b366;fontSize=13;align=left;spacingLeft=8;" value="&lt;b&gt;Azure App Service&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;color: rgb(0, 124, 0);&quot;&gt;&lt;u&gt;secure&lt;/u&gt;&lt;/font&gt;&lt;/b&gt;-app-demo02&lt;br&gt;&lt;br&gt;Current traits:&lt;br&gt;- Managed Identity for Azure OpenAI&lt;br&gt;- /config-message reads AppConfigMessage&lt;br&gt;- /debug/other-secret returns controlled blocked status&lt;br&gt;- /chat works with Entra ID + RBAC" vertex="1">
+          <mxGeometry height="180" width="310" x="820" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="secure-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;align=left;spacingLeft=8;" value="Expected demo story&#xa;- App remains functional&#xa;- Reads only the benign secret it genuinely needs&#xa;- Probe to OtherSecret should fail safely without leaking the value" vertex="1">
+          <mxGeometry height="100" width="310" x="670" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="drift-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;align=left;spacingLeft=8;" value="Current environment drift to explain in the presentation&#xa;- Key Vault network access is closed, so both apps currently fail to reach secrets before RBAC is evaluated&#xa;- This is separate from the Azure OpenAI RBAC behavior used in the /chat comparison" vertex="1">
+          <mxGeometry height="90" width="740" x="70" y="821" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user1" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" target="insecure-app" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="insecure-app" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" target="plan" value="Hosted on">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="insecure-app" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#d79b00;fontColor=#7f6000;" target="openai" value="API key in settings&#xa;and chat dependency">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="insecure-app" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#b85450;fontColor=#7f0000;" target="kv" value="Attempts OtherSecret">
+          <mxGeometry relative="1" x="0.7519" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="user2" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" target="secure-app" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="secure-app" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" target="plan" value="Hosted on">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="secure-app" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82b366;fontColor=#3d6b2f;" target="openai" value="Managed Identity + RBAC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="secure-app" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82b366;fontColor=#3d6b2f;" target="kv" value="Reads AppConfigMessage&#xa;probes OtherSecret">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

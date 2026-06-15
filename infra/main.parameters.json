@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "westus3"
+    },
+    "environmentSuffix": {
+      "value": "demo02"
+    },
+    "azureOpenAiEndpoint": {
+      "value": "https://your-openai-resource.openai.azure.com/openai/v1"
+    },
+    "azureOpenAiResourceGroupName": {
+      "value": "rg-agentsec-demo"
+    },
+    "azureOpenAiResourceName": {
+      "value": "your-openai-resource"
+    },
+    "azureOpenAiDeploymentName": {
+      "value": "your-model-deployment"
+    },
+    "insecureAzureOpenAiApiKey": {
+      "value": "__SET_INSECURE_APP_OPENAI_KEY__"
+    },
+    "allowedSecretValue": {
+      "value": "__SET_ALLOWED_SECRET_VALUE__"
+    },
+    "trapSecretValue": {
+      "value": "__SET_TRAP_SECRET_VALUE__"
+    }
+  }
+}

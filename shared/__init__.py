@@ -1,0 +1,1 @@
+"""Shared utilities for the Azure AI security demo."""

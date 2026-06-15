@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: quickdemo-agentera-infrasecchallenges
+resourceGroup: ${AZURE_RESOURCE_GROUP}
+metadata:
+  template: quickdemo-agentera-infrasecchallenges@0.0.2
+requiredVersions:
+  azd: ">= 1.18.0"
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  insecure-app:
+    project: ./apps/insecure-app
+    language: py
+    host: appservice
+    resourceName: insecure-app-demo02
+    hooks:
+      prepackage:
+        windows:
+          shell: pwsh
+          run: ../../scripts/Prepare-AzdServicePackage.ps1 -Mode Stage
+      postpackage:
+        windows:
+          shell: pwsh
+          run: ../../scripts/Prepare-AzdServicePackage.ps1 -Mode Cleanup
+  secure-app:
+    project: ./apps/secure-app
+    language: py
+    host: appservice
+    resourceName: secure-app-demo02
+    hooks:
+      prepackage:
+        windows:
+          shell: pwsh
+          run: ../../scripts/Prepare-AzdServicePackage.ps1 -Mode Stage
+      postpackage:
+        windows:
+          shell: pwsh
+          run: ../../scripts/Prepare-AzdServicePackage.ps1 -Mode Cleanup

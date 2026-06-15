@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Build and packaging outputs
+dist/
+build/
+*.egg-info/
+*.zip
+
+# Azure and Bicep generated artifacts
+infra/main.json
+*.bicepparam
+.azure/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Local drafting files not meant for publication
+DraftInfo.txt
+Initial_Prompt.md
+Initial_Prompt_v2.md
+
+# Local temp outputs
+.tmp/
